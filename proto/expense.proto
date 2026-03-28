@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package expense;
+option go_package = "split-expense-system/proto;proto";
+
+service ExpenseService {
+  rpc AddExpense(AddExpenseRequest) returns (AddExpenseResponse);
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+}
+
+message AddExpenseRequest {
+  string group_id = 1;
+  string paid_by = 2;
+  double amount = 3;
+  string description = 4;
+  string split_type = 5; // "EQUAL" or "EXACT"
+    // For EXACT split, we might need a map of user_id to amount, strictly implied by logic or detailed message
+  map<string, double> split_details = 6; // user_id -> amount (if EXACT)
+}
+
+message AddExpenseResponse {
+  bool success = 1;
+}
+
+message GetBalanceRequest {
+  string group_id = 1;
+}
+
+message Balance {
+  string from_user = 1;
+  string to_user = 2;
+  double amount = 3;
+}
+
+message GetBalanceResponse {
+  repeated Balance balances = 1;
+}

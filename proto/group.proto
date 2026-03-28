@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package group;
+option go_package = "split-expense-system/proto;proto";
+
+service GroupService {
+  rpc CreateGroup(CreateGroupRequest) returns (CreateGroupResponse);
+  rpc AddMember(AddMemberRequest) returns (AddMemberResponse);
+  rpc ListMembers(ListMembersRequest) returns (ListMembersResponse);
+  rpc GetGroup(GetGroupRequest) returns (GetGroupResponse);
+}
+
+message CreateGroupRequest {
+  string name = 1;
+  string created_by = 2; // Usually extracted from token, but might be passed inter-service
+}
+
+message CreateGroupResponse {
+  string group_id = 1;
+}
+
+message AddMemberRequest {
+  string group_id = 1;
+  string user_id = 2;
+  string member_email = 3;
+}
+
+message AddMemberResponse {
+  bool success = 1;
+}
+
+message ListMembersRequest {
+  string group_id = 1;
+}
+
+message Member {
+  string user_id = 1;
+  string member_email = 2;
+}
+
+message ListMembersResponse {
+  repeated Member members = 1;
+}
+
+message GetGroupRequest {
+  string group_id = 1;
+}
+
+message GetGroupResponse {
+  string group_id = 1;
+  string name = 2;
+  string created_by = 3;
+}
